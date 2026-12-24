@@ -1,0 +1,22 @@
+[package]
+name = "eikogram-svg"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Ribose Inc. <open.source@ribose.com>"]
+license = "BSD-2-Clause"
+description = "Python bindings for eikogram-svg: the SVG model — byte-faithful decode and serialize plus the vector-manipulation engine"
+repository = "https://github.com/eikogram/eikogram-svg-py"
+publish = false
+
+[lib]
+name = "eikogram_svg"
+crate-type = ["cdylib"]
+
+[dependencies]
+# PyO3 0.30 with the stable ABI (abi3-py310): one wheel per platform serves
+# every CPython from 3.10.
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py310"] }
+# The SVG model engine is the published eikogram-svg crate (from
+# eikogram/eikogram-svg-ruby's vectory-rs workspace).
+eikogram-svg = "0.2.1"
